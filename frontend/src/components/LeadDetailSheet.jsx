@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -86,7 +86,9 @@ export default function LeadDetailSheet({ leadId, open, onOpenChange, onChanged 
                   <SheetTitle className="text-2xl font-bold tracking-tight truncate" style={{ fontFamily: "Outfit" }}>
                     {lead.name}
                   </SheetTitle>
-                  <p className="text-sm text-gray-500 mt-1">Created {formatDate(lead.created_at)}</p>
+                  <SheetDescription className="text-sm text-gray-500 mt-1">
+                    Created {formatDate(lead.created_at)}
+                  </SheetDescription>
                 </div>
                 <StatusBadge status={lead.status} />
               </div>

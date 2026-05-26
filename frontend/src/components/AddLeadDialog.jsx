@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -44,6 +44,7 @@ export default function AddLeadDialog({ onCreated }) {
       <DialogContent className="sm:max-w-lg" data-testid="add-lead-dialog">
         <DialogHeader>
           <DialogTitle className="text-xl" style={{ fontFamily: "Outfit" }}>Add new lead</DialogTitle>
+          <DialogDescription>Manually create a lead from outside the contact form.</DialogDescription>
         </DialogHeader>
         <form onSubmit={submit} className="space-y-4">
           <div className="grid sm:grid-cols-2 gap-4">

@@ -49,8 +49,8 @@ export default function AnalyticsPage() {
         <div className="bg-white border border-gray-200 rounded-lg p-6 lg:col-span-2" data-testid="chart-timeseries">
           <h3 className="text-lg font-semibold mb-1" style={{ fontFamily: "Outfit" }}>Leads — last 7 days</h3>
           <p className="text-xs text-gray-500 mb-4">Daily inbound volume</p>
-          <div className="h-64">
-            <ResponsiveContainer width="100%" height="100%">
+          <div className="h-64" style={{ minHeight: 256 }}>
+            <ResponsiveContainer width="100%" height="100%" minHeight={240}>
               <BarChart data={data.timeseries}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" vertical={false} />
                 <XAxis dataKey="date" tick={{ fontSize: 11, fill: "#6B7280" }} tickFormatter={(d) => d.slice(5)} />
@@ -68,8 +68,8 @@ export default function AnalyticsPage() {
           {statusData.length === 0 ? (
             <p className="text-sm text-gray-400 italic">No data yet.</p>
           ) : (
-            <div className="h-64">
-              <ResponsiveContainer width="100%" height="100%">
+            <div className="h-64" style={{ minHeight: 256 }}>
+              <ResponsiveContainer width="100%" height="100%" minHeight={240}>
                 <PieChart>
                   <Pie data={statusData} dataKey="value" nameKey="name" innerRadius={50} outerRadius={80} paddingAngle={2}>
                     {statusData.map((d) => <Cell key={d.name} fill={STATUS_COLORS[d.name]} />)}
@@ -88,8 +88,8 @@ export default function AnalyticsPage() {
           {data.sources.length === 0 ? (
             <p className="text-sm text-gray-400 italic">No data yet.</p>
           ) : (
-            <div className="h-64">
-              <ResponsiveContainer width="100%" height="100%">
+            <div className="h-64" style={{ minHeight: 256 }}>
+              <ResponsiveContainer width="100%" height="100%" minHeight={240}>
                 <BarChart data={data.sources} layout="vertical">
                   <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" horizontal={false} />
                   <XAxis type="number" tick={{ fontSize: 11, fill: "#6B7280" }} allowDecimals={false} />

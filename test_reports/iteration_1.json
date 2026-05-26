@@ -1,0 +1,40 @@
+{
+  "summary": "Completed end-to-end testing of the Mini CRM (LeadHub). All 16 backend pytest cases passed (auth, public lead creation, admin CRUD, status update with validation, notes, CSV export, analytics summary, activity log). Frontend E2E flow verified: login with prefilled admin@crm.com/Admin@123, leads table renders with stat cards/search/filter/sort, Add Lead dialog opens, lead detail Sheet opens on row click and shows contact/status/notes/delete, Analytics page renders recharts (7-day bar chart, status pie, sources bar), Activity Log page lists events, logout returns to /login. Public contact form at /contact renders properly.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Add Lead dialog / Lead detail Sheet", "issues": ["Radix DialogContent missing DialogTitle and aria-describedby (a11y console warnings). Wrap title with VisuallyHidden or add a DialogTitle for screen readers."]},
+      {"screen": "Analytics page", "issues": ["Recharts logs initial 'width(-1) height(-1)' warning on first paint (chart still renders correctly). Set explicit minHeight on ResponsiveContainer or its parent to silence warning."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_crm_api.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Add a (visually hidden) DialogTitle + DialogDescription to AddLeadDialog and LeadDetailSheet to fix Radix a11y warnings.",
+    "Set explicit minHeight on Analytics ResponsiveContainer wrappers to remove width(-1)/height(-1) recharts warning."
+  ],
+  "critical_code_review_comments": [
+    "JWT_SECRET is correctly read from env and bcrypt hashes start with $2b$ via bcrypt.hashpw – auth is solid.",
+    "seed_admin in startup correctly re-hashes password when env password changes (idempotent + updateable).",
+    "CORS uses allow_credentials=True but allow_origins falls back to '*' – when credentials=True, '*' is rejected by browsers. Explicit FRONTEND_URL should be used in CORS_ORIGINS for production (currently CORS_ORIGINS='*' in .env). Not blocking because frontend uses Bearer token in Authorization header, not cookies.",
+    "/api/leads/{lead_id} is declared before /api/leads/export/csv but FastAPI matches by full path so export route works correctly (verified).",
+    "MongoDB _id is stripped via serialize_lead helper and get_current_user – good.",
+    "Activity log limit is capped at 500 via Query(le=500) – good.",
+    "Email notification is MOCKED (logs to console only) as expected per PRD."
+  ],
+  "updated_files": ["/app/backend/tests/test_crm_api.py"],
+  "success_rate": {"backend": "100% (16/16)", "frontend": "100% on critical flows"},
+  "test_credentials": "admin@crm.com / Admin@123 (seeded automatically)",
+  "seed_data_creation": "Tests create TEST_-prefixed leads via API; one lead is deleted in test_delete_lead. A couple of TEST_ leads remain in DB from public-create test (no DELETE in that test). Safe to leave.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend tests live at /app/backend/tests/test_crm_api.py and rely on REACT_APP_BACKEND_URL env (defaults to the public preview URL). Run: pytest /app/backend/tests/test_crm_api.py -v. Frontend uses Bearer token in localStorage key 'crm_token'. Email notification is intentionally MOCKED (logs only). Only outstanding items are minor a11y/console warnings, no functional regressions found.",
+  "rca_of_the_issue": "n/a - no functional bugs found"
+}

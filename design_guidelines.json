@@ -1,0 +1,108 @@
+{
+  "theme": "Light",
+  "archetype": "4 (Swiss & High-Contrast)",
+  "typography": {
+    "headings": {
+      "fontFamily": "Outfit, sans-serif",
+      "weights": ["400", "500", "700"],
+      "tracking": "tracking-tight",
+      "h1": "text-3xl sm:text-4xl font-bold",
+      "h2": "text-2xl sm:text-3xl font-semibold",
+      "h3": "text-xl sm:text-2xl font-medium",
+      "h4": "text-lg sm:text-xl font-medium"
+    },
+    "body": {
+      "fontFamily": "'IBM Plex Sans', sans-serif",
+      "weights": ["400", "500", "600"],
+      "base": "text-base leading-relaxed",
+      "small": "text-sm",
+      "tiny_label": "text-xs uppercase tracking-[0.2em] font-medium"
+    }
+  },
+  "colors": {
+    "background": {
+      "default": "#F9FAFB",
+      "paper": "#FFFFFF",
+      "sidebar": "#FFFFFF"
+    },
+    "text": {
+      "primary": "#111827",
+      "secondary": "#4B5563",
+      "tertiary": "#9CA3AF"
+    },
+    "border": "#E5E7EB",
+    "primary": {
+      "default": "#2563EB",
+      "hover": "#1D4ED8",
+      "light": "#EFF6FF",
+      "text": "#FFFFFF"
+    },
+    "status": {
+      "new": {
+        "bg": "#EFF6FF",
+        "text": "#2563EB",
+        "border": "#BFDBFE"
+      },
+      "contacted": {
+        "bg": "#FEF3C7",
+        "text": "#D97706",
+        "border": "#FDE68A"
+      },
+      "converted": {
+        "bg": "#ECFDF5",
+        "text": "#059669",
+        "border": "#A7F3D0"
+      }
+    }
+  },
+  "spacing_and_layout": {
+    "container_padding": "p-6 md:p-8 lg:p-12",
+    "card_padding": "p-6",
+    "gap_large": "gap-8",
+    "gap_medium": "gap-6",
+    "gap_small": "gap-4",
+    "radius": "rounded-none md:rounded-lg",
+    "dashboard_grid": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6",
+    "surface_strategy": "Grid Borders: Expose the skeleton. Data-heavy layouts use flat white backgrounds with 1px border-border, no shadow. Cardless feel where possible."
+  },
+  "motion": {
+    "hover_lift": "transition-transform duration-200 ease-out hover:-translate-y-1",
+    "fade_in": "animate-in fade-in duration-300",
+    "slide_in": "animate-in slide-in-from-bottom-4 duration-300"
+  },
+  "icons": {
+    "library": "lucide-react",
+    "installation": "npm install lucide-react",
+    "style": "stroke-width-2, clean, minimal"
+  },
+  "components": {
+    "buttons": "Flat, crisp edges. Primary: bg-blue-600 text-white hover:bg-blue-700. Secondary: border border-gray-200 bg-white text-gray-900 hover:bg-gray-50.",
+    "inputs": "Shadcn defaults, customized to have ring-blue-500 on focus, border-gray-300.",
+    "tables": "Clean, generous row padding (py-4). Hover effect on rows: hover:bg-gray-50. Clear borders on bottom of each row.",
+    "badges": "Subtle background colors with distinct text colors (e.g. for status). Add 1px matching border.",
+    "sidebar": "Collapsible on mobile. Static 250px width on desktop. Border-r border-gray-200.",
+    "modals_sheets": "Use Shadcn Sheet for Lead Details (slides from right) to avoid context switching."
+  },
+  "media": {
+    "login_background": {
+      "url": "https://static.prod-images.emergentagent.com/jobs/b2265f79-6f0f-4981-ba8c-fe19eb725341/images/e35048c12063f71a69b79df0cf8f9a37da341628e443718229d32b4d6141970e.png",
+      "description": "Wide-angle photograph of a modern glass office building at golden hour. Use as the background for the left side of a 50/50 split login screen.",
+      "category": "background"
+    },
+    "company_logo": {
+      "url": "https://images.pexels.com/photos/26576975/pexels-photo-26576975.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "description": "Minimalist brand logo.",
+      "category": "logo"
+    }
+  },
+  "instructions_to_main_agent": [
+    "Install Google Fonts: 'Outfit' and 'IBM Plex Sans'. Use Outfit for headers, IBM Plex Sans for body.",
+    "Follow 'Grid Borders' surface strategy: limit shadows, emphasize crisp 1px borders.",
+    "Ensure all interactive and key informational elements have a 'data-testid' attribute (e.g., data-testid='login-submit-button').",
+    "Build a robust Dashboard layout with a left sidebar (Navigation) and top header (User/Search).",
+    "Use Shadcn Sheet for the Lead Detail View. When clicking a lead row, slide out a panel from the right displaying full details, notes, and activity logs.",
+    "For the login page, create a two-column layout on desktop: Left side is the 'login_background' image, right side is the centered login form.",
+    "Use standard Lucide icons for navigation, actions, and status indicators.",
+    "Implement 'data-testid' on ALL table rows, status dropdowns, add lead button, and form inputs."
+  ]
+}
